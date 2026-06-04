@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Household Chore Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Household dashboard</p>
+          <h1>Chore Chart</h1>
+          <p class="hero-copy">
+            A daily chore board with green checkmarks and a weekly lookahead
+            that keeps the workload humane.
+          </p>
+        </div>
+        <div class="progress-panel" aria-label="Household progress">
+          <span>Today's progress</span>
+          <strong id="today-progress">0 / 0</strong>
+          <small id="completed-count">0 completed chores</small>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Dashboard controls">
+        <div class="segmented-control" role="tablist" aria-label="View">
+          <button class="segment active" data-view="today" role="tab" aria-selected="true">
+            Today
+          </button>
+          <button class="segment" data-view="week" role="tab" aria-selected="false">
+            Week
+          </button>
+          <button class="segment" data-view="settings" role="tab" aria-selected="false">
+            Settings
+          </button>
+        </div>
+        <button class="text-button" id="reset-demo" type="button">Reset demo data</button>
+      </section>
+
+      <section class="dashboard-view" id="today-view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="today-date">Today</p>
+            <h2>Today's Chores</h2>
+          </div>
+          <div class="capacity-pill">
+            <span id="today-load">0</span>
+            <small>planned weight</small>
+          </div>
+        </div>
+
+        <div class="chore-list" id="today-chores"></div>
+      </section>
+
+      <section class="dashboard-view hidden" id="week-view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next 7 days</p>
+            <h2>Weekly Preview</h2>
+          </div>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+      </section>
+
+      <section class="dashboard-view hidden" id="settings-view">
+        <div class="settings-grid">
+          <form class="panel" id="chore-form">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Chore list</p>
+                <h2>Add a Chore</h2>
+              </div>
+            </div>
+
+            <label>
+              Chore name
+              <input name="title" required placeholder="Clean bathroom" />
+            </label>
+
+            <label>
+              Chore type
+              <select name="type" required>
+                <option value="maintenance">Maintenance, carries forward</option>
+                <option value="routine">Routine, resets cleanly</option>
+              </select>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Every
+                <input name="frequencyDays" type="number" min="1" value="7" required />
+              </label>
+              <label>
+                Weight
+                <input name="weight" type="number" min="1" max="10" value="2" required />
+              </label>
+            </div>
+
+            <label>
+              Last completed
+              <input name="lastDone" type="date" />
+            </label>
+
+            <button class="primary-button" type="submit">Add chore</button>
+          </form>
+
+          <div class="panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Availability</p>
+                <h2>Daily Capacity</h2>
+              </div>
+            </div>
+            <div class="capacity-list" id="capacity-list"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Current rotation</p>
+              <h2>All Chores</h2>
+            </div>
+          </div>
+          <div class="all-chores" id="all-chores"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
